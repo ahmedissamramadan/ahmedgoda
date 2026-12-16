@@ -65,7 +65,7 @@ export const ARCHITECTURE_CLIENTS_PORTFOLIO: ProjectCaseStudy[] = [
     ],
     sliderComparison: {
       beforeLabel: 'Initial Framing',
-      beforeImage: 'https://images.unsplash.com/photo-1541888946425-d0fbb1861593?q=80&w=1600&auto=format&fit=crop',
+      beforeImage: 'https://images.unsplash.com/photo-1517581177682-a085bb7ffb15?q=80&w=1600&auto=format&fit=crop',
       afterLabel: 'Final Monolith',
       afterImage: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format&fit=crop'
     },
