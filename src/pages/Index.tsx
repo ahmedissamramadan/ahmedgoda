@@ -16,7 +16,7 @@ import {
   Compass,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { clientsPortfolio, ClientPortfolio } from "@/data/clientsPortfolio";
+import { ARCHITECTURE_CLIENTS_PORTFOLIO, type ProjectCaseStudy } from "@/data/clientsPortfolio";
 import logo from "@/assets/logo.png";
 import ahmedGoudaPhoto from "@/assets/ahmed-gouda.png";
 
@@ -24,8 +24,9 @@ const Index = () => {
   const [activeClientKey, setActiveClientKey] = useState<string>("nagaty");
   const [sliderPosition, setSliderPosition] = useState<number>(50);
 
-  const activeClient: ClientPortfolio =
-    clientsPortfolio[activeClientKey] || clientsPortfolio["nagaty"];
+  const activeClient: ProjectCaseStudy =
+    ARCHITECTURE_CLIENTS_PORTFOLIO.find((study) => study.id === activeClientKey) ??
+    ARCHITECTURE_CLIENTS_PORTFOLIO[0];
 
   return (
     <div className="min-h-screen bg-[#0A0A0C] text-[#F3F4F6] font-sans selection:bg-[#E5C378] selection:text-black">
@@ -119,13 +120,13 @@ const Index = () => {
 
           {/* Client Selector Navigation */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-2 mb-12 border-b border-white/10 pb-6">
-            {Object.entries(clientsPortfolio).map(([key, client]) => {
-              const isSelected = activeClientKey === key;
+            {ARCHITECTURE_CLIENTS_PORTFOLIO.map((client) => {
+              const isSelected = activeClientKey === client.id;
               return (
                 <button
-                  key={key}
+                  key={client.id}
                   onClick={() => {
-                    setActiveClientKey(key);
+                    setActiveClientKey(client.id);
                     setSliderPosition(50);
                   }}
                   className={`text-right p-4 transition-all duration-300 border-b-2 ${
@@ -135,10 +136,10 @@ const Index = () => {
                   }`}
                 >
                   <span className="text-[11px] font-mono tracking-widest block text-[#E5C378] mb-1">
-                    PROJECT #{key.toUpperCase()}
+                    PROJECT #{client.id.toUpperCase()}
                   </span>
-                  <div className="text-base font-serif font-medium">{client.name}</div>
-                  <div className="text-xs text-zinc-400 truncate">{client.scope}</div>
+                  <div className="text-base font-serif font-medium">{client.client}</div>
+                  <div className="text-xs text-zinc-400 truncate">{client.sector}</div>
                 </button>
               );
             })}
@@ -149,8 +150,8 @@ const Index = () => {
             {/* Dossier Meta & Story */}
             <div className="lg:col-span-5 space-y-6">
               <div>
-                <span className="text-xs uppercase tracking-widest text-[#E5C378] font-mono">{activeClient.project}</span>
-                <h3 className="text-2xl md:text-4xl font-serif font-light text-white mt-1 mb-3">{activeClient.name}</h3>
+                <span className="text-xs uppercase tracking-widest text-[#E5C378] font-mono">{activeClient.title}</span>
+                <h3 className="text-2xl md:text-4xl font-serif font-light text-white mt-1 mb-3">{activeClient.client}</h3>
                 <p className="text-xs text-zinc-400 uppercase tracking-widest flex items-center gap-2">
                   <MapPin className="w-3.5 h-3.5 text-[#E5C378]" />
                   {activeClient.location} • {activeClient.year}
@@ -159,21 +160,19 @@ const Index = () => {
 
               {/* Specs Pills */}
               <div className="grid grid-cols-2 gap-3 py-4 border-y border-white/10">
-                <div>
-                  <span className="text-[10px] uppercase tracking-widest text-zinc-500 block">المساحة الإجمالية</span>
-                  <span className="text-sm font-mono text-zinc-200">{activeClient.area}</span>
-                </div>
-                <div>
-                  <span className="text-[10px] uppercase tracking-widest text-zinc-500 block">مدة التنفيذ والتسليم</span>
-                  <span className="text-sm font-mono text-zinc-200">{activeClient.duration}</span>
-                </div>
+                {activeClient.metrics.slice(0, 2).map((metric) => (
+                  <div key={metric.label}>
+                    <span className="text-[10px] uppercase tracking-widest text-zinc-500 block">{metric.label}</span>
+                    <span className="text-sm font-mono text-zinc-200">{metric.value}</span>
+                  </div>
+                ))}
               </div>
 
               {/* Architectural Concept */}
               <div className="space-y-4">
                 <h4 className="text-xs uppercase tracking-widest text-zinc-400 font-mono">Concept & Architectural Scope</h4>
                 <p className="text-sm text-zinc-300 font-light leading-relaxed bg-[#121316] p-4 border-r-2 border-[#E5C378]">
-                  {activeClient.concept}
+                  {activeClient.description}
                 </p>
               </div>
 
@@ -198,8 +197,8 @@ const Index = () => {
               <div className="relative aspect-[16/10] overflow-hidden border border-white/10 bg-black select-none">
                 {/* Before Image (Background Base) */}
                 <img
-                  src={activeClient.beforeAfter.beforeImage}
-                  alt={`${activeClient.name} - حالة الموقع قبل التشطيب`}
+                  src={activeClient.sliderComparison.beforeImage}
+                  alt={`${activeClient.client} - حالة الموقع قبل التشطيب`}
                   className="absolute inset-0 w-full h-full object-cover filter grayscale contrast-110"
                 />
                 <div className="absolute bottom-4 left-4 z-10 bg-black/80 px-2.5 py-1 text-[10px] uppercase tracking-widest font-mono text-zinc-300 border border-white/20">
@@ -212,8 +211,8 @@ const Index = () => {
                   style={{ width: `${sliderPosition}%` }}
                 >
                   <img
-                    src={activeClient.beforeAfter.afterImage}
-                    alt={`${activeClient.name} - حالة الموقع بعد التشطيب المعماري`}
+                    src={activeClient.sliderComparison.afterImage}
+                    alt={`${activeClient.client} - حالة الموقع بعد التشطيب المعماري`}
                     className="absolute inset-0 w-full h-full object-cover max-w-none"
                     style={{ width: "100%", minWidth: "100%" }}
                   />
@@ -247,7 +246,7 @@ const Index = () => {
               {/* Slider Notes */}
               <div className="flex items-center justify-between text-xs text-zinc-500 font-mono">
                 <span>← اسحب السلايدر للمقارنة البصرية المباشرة →</span>
-                <span>{activeClient.beforeAfter.title}</span>
+                <span>{activeClient.sliderComparison.beforeLabel} → {activeClient.sliderComparison.afterLabel}</span>
               </div>
             </div>
           </div>

@@ -5,6 +5,9 @@ import { componentTagger } from "lovable-tagger";
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
+  // Served from https://ahmedissamramadan.github.io/ahmedgoda/, so every asset
+  // URL has to be prefixed with the project path.
+  base: "/ahmedgoda/",
   server: {
     host: "::",
     port: 8080,
